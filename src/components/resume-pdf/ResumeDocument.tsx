@@ -252,9 +252,9 @@ export function ResumeDocument() {
           </View>
         ))}
 
-        {/* Education */}
-        <Text style={styles.sectionTitle}>Education</Text>
-        <View>
+        {/* Education: kept with its heading so the title never orphans */}
+        <View wrap={false}>
+          <Text style={styles.sectionTitle}>Education</Text>
           <Text style={styles.eduDegree}>{resumeMeta.education.degree}</Text>
           <Text style={styles.eduMeta}>
             {resumeMeta.education.school} · {resumeMeta.education.period}

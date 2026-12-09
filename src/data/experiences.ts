@@ -3,7 +3,7 @@ import type { Experience } from '@/lib/experience';
 export const experiences = [
   {
     logo: '/placeholder.jpg',
-    company: 'Black Chip Solution Company Ltd.',
+    company: 'Black Chip Solution Co., Ltd.',
     position: 'Full Stack Developer',
     type: 'Contract',
     startDate: 'May 2026',
@@ -20,13 +20,17 @@ export const experiences = [
       'Playwright',
     ],
     description: [
-      'Building a SaaS platform for Thai accounting firms covering monthly tax filing, social security and team workflows. Built tax calculation and review flows plus a task pipeline from document intake to filing, helped move the app to multi-organization with role-based permissions and invite-only Google SSO, and built the frontend from Figma with Playwright end-to-end tests.',
+      'Building a SaaS platform for Thai accounting firms that covers monthly tax filing, social security and team workflows.',
+      'Built the tax calculation and review flows, and a task pipeline that tracks each filing from document intake to submission.',
+      'Helped move the app to multiple organizations, with role-based permissions and invite-only Google SSO.',
+      'Built the frontend from Figma designs and covered it with Playwright end-to-end tests.',
+      'Load-tested slip OCR and PDF generation to find concurrency limits before beta, and set up error tracking with GlitchTip.',
     ],
   },
   {
     logo: '/datawowio_logo.jpeg',
     company: 'Data Wow',
-    position: 'Fullstack Developer',
+    position: 'Full Stack Developer',
     type: 'Contract',
     startDate: 'Dec 2024',
     endDate: 'Dec 2025',
@@ -51,9 +55,10 @@ export const experiences = [
       'Nginx',
     ],
     description: [
-      'Contributed frontend features and bug fixes to an in-progress schema-driven form engine built on Next.js + MUI + Formik/Yup + React Query, helping deliver the project on schedule. Developed backend CRUD endpoints for master-data that powers downstream water-data pipelines. Maintained code quality with shared ESLint/Prettier configs across the team.',
-      'Shipped a responsive disaster monitoring dashboard adopted by the Department of Disaster Prevention and Mitigation (DDPM), Ministry of Interior. Built with Next.js, ECharts, and Tailwind CSS, surfacing real-time disaster data to government stakeholders across multiple regions. Implemented invitation flow with react-email and a cron-based user sync job.',
-      'Designed and delivered a full internal dashboard deployed on factory intranet, built with React, TypeScript, Vite, TanStack Query, React Hook Form + Zod, and shadcn/ui. Containerized with Docker + Nginx for reproducible deployments.',
+      'Shipped a disaster monitoring dashboard adopted by the Department of Disaster Prevention and Mitigation (DDPM), Ministry of Interior, giving officials real-time data across regions; added email invitations and a cron-based user sync.',
+      'Delivered features and fixes on a schema-driven form engine (Next.js, MUI, Formik/Yup), helping ship it on schedule.',
+      'Built backend CRUD endpoints for the master data that feeds downstream water-data pipelines.',
+      'Designed and built an internal factory intranet dashboard (React, Vite, shadcn/ui), shipped with Docker and Nginx.',
     ],
   },
   {
@@ -76,12 +81,14 @@ export const experiences = [
       'Leaflet.js',
     ],
     description: [
-      'Built the web frontend for XRB GALAXY, a blockchain-based game, covering multiple facets of the platform: integrated Bitkub NEXT wallet authentication and reward systems, developed interactive maps for managing in-game buildings, concessions, and land plots, and built an NFT asset management interface with access control. Also delivered a React + TypeScript admin tool for game economy monitoring and asset control.',
+      'Built the web frontend for XRB GALAXY, a blockchain game, including Bitkub NEXT wallet sign-in and rewards.',
+      'Built interactive maps for in-game buildings, concessions and land plots, and an NFT asset manager with access control.',
+      'Delivered a React and TypeScript admin tool for monitoring the game economy and controlling assets.',
     ],
   },
   {
     logo: '/kathi-logo.svg',
-    company: 'Kathi Studio Co.,Ltd',
+    company: 'Kathi Studio Co., Ltd.',
     position: 'Frontend Web Developer',
     type: 'Full-time',
     startDate: 'Sep 2021',
@@ -100,9 +107,9 @@ export const experiences = [
       'Responsive Design',
     ],
     description: [
-      'Thai Net Zero Man (thainetzeroman.com) — Built a React/TypeScript carbon footprint calculator considering household size, electricity use, commute, and diet. Visualized emissions with charts and integrated ChillPay payment gateway for purchasing carbon credit offsets.',
-      'Developed a responsive noise-level monitoring platform visualizing data from 26 sensor locations nationwide, built with React and Leaflet.js. Included interactive map markers, location search, and bilingual EN/TH support via i18next.',
-      'ERG4Thai (erg4thai.com) — Built a responsive React frontend for an energy data visualization and reporting platform.',
+      'Built Thai Net Zero Man (thainetzeroman.com), a carbon footprint calculator with charts and ChillPay payments for carbon offsets.',
+      'Built a noise monitoring map for 26 sensor sites nationwide (React, Leaflet.js) with location search and English/Thai support.',
+      'Built the responsive React frontend for ERG4Thai (erg4thai.com), an energy data visualization and reporting platform.',
     ],
   },
   {
@@ -124,8 +131,8 @@ export const experiences = [
       'UI Design',
     ],
     description: [
-      'Built a React-based CMS for media uploads and content scheduling across player devices.',
-      'Contributed Vue.js frontend and UI design for e-commerce client projects.',
+      'Built a React-based CMS for uploading media and scheduling content across player devices.',
+      'Built Vue.js frontends and UI designs for e-commerce client projects.',
     ],
   },
 ] as const satisfies readonly Experience[];

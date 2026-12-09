@@ -6,7 +6,7 @@ export const experienceYears = yearsOfExperience(experiences);
 
 export const resumeMeta = {
   name: 'Fadlan Jehteerokee',
-  title: 'Full Stack Web Developer',
+  title: 'Full Stack Developer',
   location: 'Bangkok, Thailand',
   email: 'fadlan.jehteerokee@gmail.com',
   phone: '080-873-4357',
@@ -16,7 +16,7 @@ export const resumeMeta = {
     { label: 'LinkedIn', url: 'https://linkedin.com/in/fadlan-jehteerokee' },
   ],
   summary:
-    `Full Stack Developer with ${experienceYears}+ years delivering production React/Next.js applications for government, gaming, and environmental clients. Specializes in frontend architecture — design systems, schema-driven forms, and data visualization platforms — with hands-on full-stack delivery using Node.js and PostgreSQL. Proven ability to ship scalable, maintainable UIs in TypeScript with modern tooling. Seeking a mid-to-senior frontend or full-stack role where I can own architecture and drive technical decisions.`,
+    `Full stack developer with ${experienceYears}+ years building production React and Next.js apps for government, gaming and environmental clients. Strongest on the frontend: schema-driven forms, data-heavy dashboards and maps, and component-based UIs built from Figma. Comfortable owning the backend side with Node.js (NestJS) and PostgreSQL. Works with AI coding agents (Claude Code) every day, with business rules captured as project context and every change going through PR review. Looking for a mid-to-senior frontend or full stack role with ownership of architecture.`,
   skills: [
     {
       label: 'Frontend',
@@ -48,6 +48,8 @@ export const resumeMeta = {
         'MinIO',
         'RabbitMQ',
         'Redis',
+        'Playwright',
+        'Claude Code',
         'GitHub',
         'GitHub Actions',
         'CI/CD',
