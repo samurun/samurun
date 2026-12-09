@@ -1,30 +1,29 @@
 'use client';
 
-export default function Error({
+import { useEffect } from 'react';
+
+import { Button } from '@/components/ui/button';
+
+export default function ErrorPage({
   error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
   return (
-    <main className='border-b border-border/50 min-h-screen'>
-      <div className='container py-20'>
-        <div className='text-center py-20 rounded-xl border border-border/50 bg-card space-y-4'>
-          <h2 className='text-lg font-semibold tracking-tight'>
-            Something went wrong
-          </h2>
-          <p className='text-sm text-muted-foreground'>
-            {error.digest ? `Error digest: ${error.digest}` : 'An unexpected error occurred.'}
-          </p>
-          <button
-            onClick={() => reset()}
-            className='text-sm font-medium underline underline-offset-4 hover:text-primary transition-colors'
-          >
-            Try again
-          </button>
-        </div>
-      </div>
-    </main>
+    <section className='container flex min-h-[70svh] flex-col items-center justify-center gap-4 text-center'>
+      <p className='text-sm text-muted-foreground'>Error</p>
+      <h1 className='text-3xl font-semibold tracking-tight'>
+        Something went wrong
+      </h1>
+      <Button variant='outline' onClick={reset}>
+        Try again
+      </Button>
+    </section>
   );
 }

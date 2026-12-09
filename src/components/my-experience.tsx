@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { experiences, ExperienceType } from '@/data/experiences';
 import { calculateDuration } from '@/lib/utils';
 
-function ExperienceItem({ item }: { item: ExperienceType; isLast: boolean }) {
+function ExperienceItem({ item }: { item: ExperienceType }) {
   return (
     <div className='group rounded-xl p-5 hover:bg-secondary/50 transition-colors duration-200'>
       <div className='flex flex-col md:flex-row md:items-center justify-between gap-4'>
@@ -23,7 +23,7 @@ function ExperienceItem({ item }: { item: ExperienceType; isLast: boolean }) {
             </h3>
             <p className='text-xs text-muted-foreground'>
               {item.company}{' '}
-              <span className='text-muted-foreground/70'>({item.type})</span>
+              <span>({item.type})</span>
             </p>
           </div>
         </div>
@@ -40,7 +40,7 @@ function ExperienceItem({ item }: { item: ExperienceType; isLast: boolean }) {
         {item.description.map((desc) => (
           <li
             key={desc}
-            className='text-xs text-muted-foreground leading-relaxed'
+            className='text-sm text-muted-foreground leading-relaxed'
           >
             {desc}
           </li>
@@ -68,12 +68,8 @@ export default function MyExperience() {
           <h2 className='text-lg font-semibold tracking-tight'>Experience</h2>
         </div>
         <div className='space-y-1'>
-          {experiences.map((item, idx) => (
-            <ExperienceItem
-              key={`${item.company}-${item.startDate}`}
-              item={item}
-              isLast={idx === experiences.length - 1}
-            />
+          {experiences.map((item) => (
+            <ExperienceItem key={`${item.company}-${item.startDate}`} item={item} />
           ))}
         </div>
       </div>
