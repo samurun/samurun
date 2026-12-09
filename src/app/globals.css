@@ -839,15 +839,16 @@
 }
 
 /* ── Site: footprint trail (hiking timeline rail) ─────────────────── */
-/* One tile = a left print, then a mirrored right print 20px lower, toes up
-   and angled out a little, so the
-   trail reads as walking up toward the latest trip. Painted through a mask
-   so it takes the theme color. */
+/* One tile = a left print, then a mirrored right print 14px lower, toes up
+   and angled out a little, so the trail reads as walking up toward the
+   latest trip. Each gap between two bullets is its own segment, and
+   `space` fits only whole tiles into it, so prints never get cut by a
+   bullet. Painted through a mask so it takes the theme color. */
 .footprint-trail {
   background-color: var(--muted-foreground);
   opacity: 0.5;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E%3Cg transform='rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3Cg transform='translate%2816 20%29 scale%28-1 1%29 rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3C/svg%3E")
-    top center / 16px 40px repeat-y;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E%3Cg transform='rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3Cg transform='translate%2816 20%29 scale%28-1 1%29 rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3C/svg%3E")
-    top center / 16px 40px repeat-y;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cg transform='translate%280.6 0.4%29 scale%280.8%29 rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3Cg transform='translate%2815.4 14%29 scale%28-0.8 0.8%29 rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3C/svg%3E")
+    center / 16px 28px no-repeat space;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' viewBox='0 0 16 28'%3E%3Cg transform='translate%280.6 0.4%29 scale%280.8%29 rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3Cg transform='translate%2815.4 14%29 scale%28-0.8 0.8%29 rotate%28-10 4.5 9%29'%3E%3Ccircle cx='2.3' cy='2.4' r='0.95'/%3E%3Ccircle cx='3.9' cy='1.6' r='0.9'/%3E%3Ccircle cx='5.4' cy='1.8' r='0.85'/%3E%3Ccircle cx='6.7' cy='2.7' r='0.75'/%3E%3Cellipse cx='4.6' cy='7.4' rx='2.6' ry='3.4'/%3E%3Cellipse cx='4.4' cy='13.4' rx='1.9' ry='2.1'/%3E%3C/g%3E%3C/svg%3E")
+    center / 16px 28px no-repeat space;
 }

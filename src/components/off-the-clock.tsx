@@ -24,6 +24,18 @@ type Trip = (typeof trips)[number];
 const tripDays = (t: Trip) =>
   (Date.parse(t.end) - Date.parse(t.start)) / DAY_MS + 1;
 
+/** "22 Jul", "12–14 Apr", "31 Jan – 2 Feb" (the year is on the group). */
+function dateRange(t: Trip) {
+  const start = new Date(t.start);
+  const end = new Date(t.end);
+  const day = (d: Date) => d.getUTCDate();
+  const month = (d: Date) => monthFormat.format(d);
+  if (t.start === t.end) return `${day(start)} ${month(start)}`;
+  if (month(start) === month(end))
+    return `${day(start)}–${day(end)} ${month(start)}`;
+  return `${day(start)} ${month(start)} – ${day(end)} ${month(end)}`;
+}
+
 /** 301 → "5h 1m", 42 → "42m" */
 function duration(minutes: number) {
   const h = Math.floor(minutes / 60);
@@ -145,24 +157,33 @@ export default function OffTheClock() {
               </div>
 
               <div className='relative pl-9'>
-                <span
-                  aria-hidden='true'
-                  className={`footprint-trail absolute top-0 left-1 w-4 ${
-                    yi === years.length - 1 ? 'bottom-6' : 'bottom-0'
-                  }`}
-                />
                 <ol className={yi === years.length - 1 ? '' : 'pb-10'}>
-                  {yearTrips.map((t) => {
+                  {yearTrips.map((t, ti) => {
                     const days = tripDays(t);
                     const facts = [
-                      monthFormat.format(new Date(t.start)),
+                      dateRange(t),
                       `${days} ${days === 1 ? 'day' : 'days'}`,
                       `${duration(t.movingTimeMin)} walking`,
                       `${nf.format(t.distanceKm)} km`,
                       `highest ${nf.format(t.highestPointM)} m`,
                     ];
+                    const lastInYear = ti === yearTrips.length - 1;
+                    const lastOverall = lastInYear && yi === years.length - 1;
                     return (
                       <li key={t.start} className='relative py-3'>
+                        {/* Trail from under this boot (bullet spans 8–40px)
+                            to the top of the next one: 8px into the next row,
+                            or across the year gap (pb-10) on desktop. On
+                            mobile the year heading sits in between, so the
+                            trail breaks there. */}
+                        {!lastOverall && (
+                          <span
+                            aria-hidden='true'
+                            className={`footprint-trail absolute top-10 -left-8 w-4 ${
+                              lastInYear ? 'hidden md:block md:-bottom-12' : '-bottom-2'
+                            }`}
+                          />
+                        )}
                         {/* bg-background masks the trail behind the boot. */}
                         <span
                           aria-hidden='true'
