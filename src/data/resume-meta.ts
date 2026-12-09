@@ -16,7 +16,7 @@ export const resumeMeta = {
     { label: 'LinkedIn', url: 'https://linkedin.com/in/fadlan-jehteerokee' },
   ],
   summary:
-    `Full stack developer with ${experienceYears}+ years building production React and Next.js apps for government, gaming and environmental clients. Strongest on the frontend: schema-driven forms, data-heavy dashboards and maps, and component-based UIs built from Figma. Comfortable owning the backend side with Node.js (NestJS) and PostgreSQL. Works with AI coding agents (Claude Code) every day, with business rules captured as project context and every change going through PR review. Looking for a mid-to-senior frontend or full stack role with ownership of architecture.`,
+    `Full stack developer with ${experienceYears}+ years building production React and Next.js apps for government, gaming and environmental clients. Strongest on the frontend: schema-driven forms, data-heavy dashboards and maps, and component-based UIs built from Figma. Comfortable owning the backend side with Elysia, NestJS and PostgreSQL. Works with AI coding agents (Claude Code) every day, with business rules captured as project context and every change going through PR review. Looking for a mid-to-senior frontend or full stack role with ownership of architecture.`,
   skills: [
     {
       label: 'Frontend',
@@ -39,7 +39,7 @@ export const resumeMeta = {
     },
     {
       label: 'Backend',
-      items: ['Node.js', 'NestJS', 'Elysia', 'PostgreSQL', 'REST APIs'],
+      items: ['Node.js', 'NestJS', 'Elysia', 'Drizzle ORM', 'PostgreSQL', 'REST APIs'],
     },
     {
       label: 'Tooling',
