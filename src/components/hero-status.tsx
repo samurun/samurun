@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { type NowPlaying, useSpotifyQuery } from '@/hooks/use-spotify-query';
 import type { LatestPush } from '@/lib/github';
@@ -11,7 +11,8 @@ type Sources = {
   song: NowPlaying['song'] | null;
 };
 
-const LINE_CLASS = 't-think-text';
+type Entry = { cmd: string; out: string };
+
 const relativeTime = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 /** "2 hours ago", "yesterday", … — computed in the browser so it stays fresh. */
@@ -25,15 +26,23 @@ function timeAgo(iso: string): string {
   return relativeTime.format(Math.round(days / 30), 'month');
 }
 
-function buildStates({ job, push, song }: Sources): string[] {
-  const states = [job];
-  if (push) states.push(`Last push · ${push.repo} · ${timeAgo(push.pushedAt)}`);
-  if (song) states.push(`Listening · ${song.title} — ${song.artist}`);
-  return states;
+function buildEntries({ job, push, song }: Sources): Entry[] {
+  const entries = [{ cmd: 'whoami', out: job }];
+  if (push)
+    entries.push({
+      cmd: 'git log -1',
+      out: `pushed ${push.repo} · ${timeAgo(push.pushedAt)}`,
+    });
+  if (song)
+    entries.push({
+      cmd: 'now-playing',
+      out: `♪ ${song.title} — ${song.artist}`,
+    });
+  return entries;
 }
 
 /**
- * Reads a `--think-*` duration from :root so JS timing follows the CSS.
+ * Reads a `--term-*` duration from :root so JS timing follows the CSS.
  * Handles both units: the CSS minifier rewrites `3500ms` as `3.5s`.
  */
 function cssMs(name: string, fallback: number): number {
@@ -46,10 +55,12 @@ function cssMs(name: string, fallback: number): number {
 }
 
 /**
- * Live status line under the hero copy. Cycles through the current role,
- * the latest GitHub push and what's playing on Spotify using the
- * transitions.dev "Thinking states" transition (shimmer while a state holds,
- * blurred swap to the next one).
+ * Small terminal under the hero copy. It types a command, prints its
+ * output, holds, then moves on: the current role, the latest GitHub push
+ * and what's playing on Spotify (only while something plays).
+ *
+ * The server renders the first command already run, so the box is never
+ * empty, and it is always two lines tall so nothing below it moves.
  */
 export default function HeroStatus({
   job,
@@ -58,7 +69,10 @@ export default function HeroStatus({
   job: string;
   push: LatestPush | null;
 }) {
-  const boxRef = useRef<HTMLSpanElement>(null);
+  const [entry, setEntry] = useState<Entry>({ cmd: 'whoami', out: job });
+  const [typed, setTyped] = useState('whoami'.length);
+  const [shown, setShown] = useState(true);
+  const indexRef = useRef(0);
   const sourcesRef = useRef<Sources>({ job, push, song: null });
 
   // Same query (and cache entry) as the header equalizer.
@@ -68,87 +82,70 @@ export default function HeroStatus({
   });
   const song = data?.isPlaying ? data.song : null;
 
-  // The cycle reads the latest sources on every swap instead of restarting.
+  // The cycle reads the latest sources at each new command.
   useEffect(() => {
     sourcesRef.current = { job, push, song };
   }, [job, push, song]);
 
+  // One step per timer: type a character, print the output, or (after
+  // the hold) start the next command.
   useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-
-    // React renders only the first line. Every later line is created
-    // here, as in the reference orchestration, so React never reconciles
-    // the nodes this effect adds and removes.
-    box.querySelectorAll(`.${LINE_CLASS}.is-exit`).forEach((n) => n.remove());
-    let live = box.querySelector<HTMLSpanElement>(
-      `.${LINE_CLASS}:not(.is-exit)`,
-    );
-    let index = 0;
-    const timers = new Set<number>();
-    const later = (fn: () => void, ms: number) => {
-      const id = window.setTimeout(() => {
-        timers.delete(id);
-        fn();
-      }, ms);
-      timers.add(id);
-    };
-
-    const cycle = () => {
-      later(() => {
-        const states = buildStates(sourcesRef.current);
-        if (!live || states.length < 2) return cycle();
-
-        const swap = cssMs('--think-swap', 150);
-        const gap = cssMs('--think-gap', 50);
-        const leaving = live;
-        index = (index + 1) % states.length;
-        const text = states[index];
-
-        leaving.classList.add('is-exit');
-
-        const next = document.createElement('span');
-        next.className = `${LINE_CLASS} is-enter-start`;
-        next.textContent = text;
-        next.setAttribute('data-text', text);
-        box.appendChild(next);
-        live = next;
-
-        const release = () => {
-          void next.offsetWidth; // flush the enter-start rest state
-          next.classList.remove('is-enter-start');
-        };
-        if (gap > 0) later(release, gap);
-        else release();
-
-        later(() => {
-          leaving.remove();
-          cycle();
-        }, swap + gap);
-      }, cssMs('--think-hold', 3500));
-    };
-
-    cycle();
-    return () => timers.forEach((id) => window.clearTimeout(id));
-  }, []);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let id: number;
+    if (typed < entry.cmd.length) {
+      id = window.setTimeout(
+        () => setTyped(reduce.matches ? entry.cmd.length : typed + 1),
+        cssMs('--term-type', 35),
+      );
+    } else if (!shown) {
+      id = window.setTimeout(() => setShown(true), 120);
+    } else {
+      id = window.setTimeout(
+        () => {
+          const entries = buildEntries(sourcesRef.current);
+          indexRef.current = (indexRef.current + 1) % entries.length;
+          // A new object even when it's the same command, so a lone
+          // entry still re-arms this timer and picks up new sources later.
+          setEntry({ ...entries[indexRef.current] });
+          if (entries.length > 1) {
+            setTyped(0);
+            setShown(false);
+          }
+        },
+        cssMs('--term-hold', 3500),
+      );
+    }
+    return () => window.clearTimeout(id);
+  }, [entry, typed, shown]);
 
   return (
-    <p className='flex max-w-xl items-center gap-2.5 rounded-lg border border-border/60 bg-secondary/40 px-3.5 py-2 font-mono text-xs sm:text-sm'>
-      <span aria-hidden='true' className='text-muted-foreground'>
-        &gt;
-      </span>
-      {/* Screen readers get the stable line; the cycling copy is visual. */}
-      <span className='sr-only'>{job}</span>
-      <span
-        ref={boxRef}
+    <div className='max-w-xl overflow-hidden rounded-lg border border-border/60 bg-secondary/40 font-mono text-xs sm:text-sm'>
+      <div
         aria-hidden='true'
-        className='t-think t-think--fill min-w-0 flex-1'
+        className='flex items-center gap-1.5 border-b border-border/60 px-3.5 py-2'
       >
-        <span className='t-think-sizer'>&nbsp;</span>
-        <span className={LINE_CLASS} data-text={job}>
-          {job}
+        <span className='size-2 rounded-full bg-muted-foreground/30' />
+        <span className='size-2 rounded-full bg-muted-foreground/30' />
+        <span className='size-2 rounded-full bg-muted-foreground/30' />
+        <span className='ml-2 text-[0.6875rem] text-muted-foreground'>
+          ~/samurun
         </span>
-      </span>
-    </p>
+      </div>
+      {/* Screen readers get the stable line; the cycling copy is visual. */}
+      <p className='sr-only'>Currently {job}</p>
+      <div aria-hidden='true' className='px-3.5 py-2.5 leading-relaxed'>
+        <p className='truncate'>
+          <span className='text-success'>~ $</span> {entry.cmd.slice(0, typed)}
+          <span className='t-term-cursor text-muted-foreground' />
+        </p>
+        <p
+          className='t-term-out truncate text-muted-foreground'
+          data-hidden={shown ? undefined : ''}
+        >
+          {/* The zero-width space keeps the line's height when empty. */}
+          {entry.out}&#8203;
+        </p>
+      </div>
+    </div>
   );
 }

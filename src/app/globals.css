@@ -499,91 +499,48 @@
   }
 }
 
-/* ── transitions.dev: Thinking states (28-thinking-states.md) ───── */
+/* ── Hero terminal (hero-status.tsx) ─────────────────────────────── */
 
 :root {
-  /* Held longer than the 2000ms default so each status can be read. */
-  --think-hold: 3500ms;
-  --think-swap: 150ms;
-  --think-gap: 50ms;
-  --think-distance: 4px; /* polish: in-place text swap → --distance-micro */
-  --think-blur: 2px;
-  --think-shimmer: 2000ms;
-  /* Theme tokens instead of the light-only hex defaults. */
-  --think-base: var(--muted-foreground);
-  --think-highlight: var(--foreground);
-  --think-ease: ease-in-out;
+  /* How long each command's output stays before the next command. */
+  --term-hold: 3500ms;
+  /* Per-character typing beat. */
+  --term-type: 35ms;
+  /* Output line: the "text swap" tokens (150ms, 4px, 2px, ease-in-out). */
+  --term-out-dur: 150ms;
+  --term-out-distance: 4px;
+  --term-out-blur: 2px;
 }
 
-/* Set your type on .t-think: the sizer only reports the right
-   width if it is set in the same font as the line. */
-.t-think { position: relative; display: inline-block; text-align: center; }
-.t-think-sizer { display: block; visibility: hidden; white-space: nowrap; }
-.t-think-text {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: block;
-  color: var(--think-base);
-  white-space: nowrap;
-  transform: translateY(0);
-  filter: blur(0);
-  opacity: 1;
+.t-term-out {
   transition:
-    transform var(--think-swap) var(--think-ease),
-    filter var(--think-swap) var(--think-ease),
-    opacity var(--think-swap) var(--think-ease);
-  will-change: transform, filter, opacity;
+    transform var(--term-out-dur) ease-in-out,
+    filter var(--term-out-dur) ease-in-out,
+    opacity var(--term-out-dur) ease-in-out;
 }
-/* Shimmer sweeps the glyphs only (background-clip: text). */
-.t-think-text::before {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(90deg,
-    transparent 0%, transparent 40%,
-    var(--think-highlight) 50%,
-    transparent 60%, transparent 100%);
-  background-size: 400% 100%;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: t-think-shimmer var(--think-shimmer) linear infinite;
-}
-@keyframes t-think-shimmer {
-  0%   { background-position: 100% 0; }
-  100% { background-position: 0% 0; }
-}
-/* The outgoing line floats over the box so both halves animate. */
-.t-think-text.is-exit {
-  transform: translateY(calc(var(--think-distance) * -1));
-  filter: blur(var(--think-blur));
-  opacity: 0;
-}
-.t-think-text.is-enter-start {
+.t-term-out[data-hidden] {
   transition: none;
-  transform: translateY(var(--think-distance));
-  filter: blur(var(--think-blur));
+  transform: translateY(var(--term-out-distance));
+  filter: blur(var(--term-out-blur));
   opacity: 0;
+}
+
+.t-term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: t-term-blink 1s step-end infinite;
+}
+@keyframes t-term-blink {
+  50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-think-text { transition: none !important; transform: none !important; filter: none !important; }
-  .t-think-text::before { display: none !important; }
-}
-
-/* Site additions: the hero status fills its row and shares a left edge
-   (the reference's documented text-align: left variant), and long
-   states end in an ellipsis instead of overflowing on mobile. */
-.t-think--fill { display: block; text-align: left; }
-.t-think--fill .t-think-text,
-.t-think--fill .t-think-text::before {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  .t-term-out { transition: none !important; transform: none !important; filter: none !important; }
+  .t-term-cursor { animation: none; }
 }
 
 /* ── transitions.dev: Icon swap (09-icon-swap.md) ───────────────── */

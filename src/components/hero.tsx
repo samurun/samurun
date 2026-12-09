@@ -19,7 +19,7 @@ const displayName = lastName ? `${firstName} ${lastName[0]}` : firstName;
 
 const current = experiences.find((e) => e.endDate === null);
 const job = current
-  ? `Now · ${current.position} @ ${shortCompany(current.company)}`
+  ? `${current.position} @ ${shortCompany(current.company)}`
   : `${resumeMeta.title} · ${resumeMeta.location}`;
 
 export default async function Hero() {
