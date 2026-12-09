@@ -189,42 +189,6 @@
   --accent-violet: oklch(0.525 0.156 273); /* #5e6ad2 */
   --accent-violet-hover: oklch(0.616 0.217 279); /* #7170ff */
 
-  --expo-in: linear(
-    0 0%,
-    0.0085 31.26%,
-    0.0167 40.94%,
-    0.0289 48.86%,
-    0.0471 55.92%,
-    0.0717 61.99%,
-    0.1038 67.32%,
-    0.1443 72.07%,
-    0.1989 76.7%,
-    0.2659 80.89%,
-    0.3465 84.71%,
-    0.4419 88.22%,
-    0.554 91.48%,
-    0.6835 94.51%,
-    0.8316 97.34%,
-    1 100%
-  );
-  --expo-out: linear(
-    0 0%,
-    0.1684 2.66%,
-    0.3165 5.49%,
-    0.446 8.52%,
-    0.5581 11.78%,
-    0.6535 15.29%,
-    0.7341 19.11%,
-    0.8011 23.3%,
-    0.8557 27.93%,
-    0.8962 32.68%,
-    0.9283 38.01%,
-    0.9529 44.08%,
-    0.9711 51.14%,
-    0.9833 59.06%,
-    0.9915 68.74%,
-    1 100%
-  );
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 }
@@ -441,24 +405,14 @@
   }
 }
 
-/* ── Theme toggle view transition (only when .theme-transition is set) ── */
-
-@media (prefers-reduced-motion: no-preference) {
-  .theme-transition::view-transition-group(root) {
-    animation-timing-function: var(--expo-in);
-  }
-
-  .theme-transition::view-transition-new(root) {
-    mask: url('https://media.tenor.com/iB2zknoEp94AAAAi/shooting-fire-din-djarin.gif')
-      center / 0 no-repeat;
-    animation: scale 2s;
-    animation-fill-mode: both;
-  }
-
-  .theme-transition::view-transition-old(root) {
-    animation: scale 2s;
-    animation-fill-mode: both;
-  }
+/* ── Theme toggle view transition (only when .theme-transition is set) ──
+   The circle is animated from JS (mode-toggle.tsx) on
+   ::view-transition-new(root); turn off the default cross-fade so only
+   the clip-path reveal shows. */
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -474,21 +428,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@keyframes scale {
-  0% {
-    mask-size: 0;
-  }
-  10% {
-    mask-size: 50vmax;
-  }
-  90% {
-    mask-size: 50vmax;
-  }
-  100% {
-    mask-size: 3000vmax;
   }
 }
 

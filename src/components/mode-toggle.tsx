@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
@@ -12,30 +13,60 @@ import {
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
 
+// Theme reveal: the new theme grows as a circle from the click point.
+// Full-surface reveal, so it takes the panel-open tokens: 400ms
+// (--duration-slow) on --ease-smooth-out.
+const REVEAL_MS = 400;
+const REVEAL_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
 function toggleTheme(
   setTheme: (theme: string) => void,
   theme: string,
   event?: React.MouseEvent,
 ) {
-  const x = event?.clientX ?? window.innerWidth / 2;
-  const y = event?.clientY ?? window.innerHeight / 2;
-
-  document.documentElement.style.setProperty('--tx', `${x}px`);
-  document.documentElement.style.setProperty('--ty', `${y}px`);
-
-  if (!document.startViewTransition) {
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
+  if (!document.startViewTransition || reduceMotion) {
     setTheme(theme);
     return;
   }
 
-  document.documentElement.classList.add('theme-transition');
+  const x = event?.clientX ?? window.innerWidth / 2;
+  const y = event?.clientY ?? window.innerHeight / 2;
+  // Far enough to cover the corner furthest from the click.
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
 
+  const root = document.documentElement;
+  root.classList.add('theme-transition');
+
+  // flushSync so next-themes has swapped the class before the new
+  // snapshot is taken.
   const transition = document.startViewTransition(() => {
-    setTheme(theme);
+    flushSync(() => setTheme(theme));
   });
 
-  transition.finished.then(() => {
-    document.documentElement.classList.remove('theme-transition');
+  transition.ready.then(() => {
+    root.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: REVEAL_MS,
+        easing: REVEAL_EASE,
+        pseudoElement: '::view-transition-new(root)',
+      },
+    );
+  });
+
+  transition.finished.finally(() => {
+    root.classList.remove('theme-transition');
   });
 }
 
