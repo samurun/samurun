@@ -56,3 +56,8 @@ export function yearsOfExperience(
 
   return Math.floor(months / 12);
 }
+
+/** Drops the legal suffix for on-page display: "Black Chip Solution Co., Ltd." → "Black Chip Solution". */
+export function shortCompany(name: string) {
+  return name.replace(/\s*(Company|Co\.?)\s*,?\s*Ltd\.?$/i, '').trim();
+}

@@ -3,12 +3,12 @@ import Image from 'next/image';
 import RevealOnView from './reveal-on-view';
 
 import { experiences, ExperienceType } from '@/data/experiences';
+import { shortCompany } from '@/lib/experience';
 import { calculateDuration } from '@/lib/utils';
 
 /** "Black Chip Solution Co., Ltd." → "BC" */
 function monogram(company: string) {
-  return company
-    .replace(/\b(Co\.|Ltd\.|Inc\.)/g, '')
+  return shortCompany(company)
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
@@ -68,7 +68,7 @@ function ExperienceItem({ item }: { item: ExperienceType }) {
           <div className='min-w-0'>
             <h3 className='font-semibold tracking-tight'>{item.position}</h3>
             <p className='text-sm text-muted-foreground'>
-              {item.company}
+              {shortCompany(item.company)}
               <span className='text-muted-foreground/70'>
                 {' · '}
                 {item.type}

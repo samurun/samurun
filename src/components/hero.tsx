@@ -8,14 +8,11 @@ import { buttonVariants } from './ui/button';
 import { siteConfig } from '@/config/siteConfig';
 import { experiences } from '@/data/experiences';
 import { experienceYears, resumeMeta } from '@/data/resume-meta';
+import { shortCompany } from '@/lib/experience';
 import { getLatestPush } from '@/lib/github';
 import { cn } from '@/lib/utils';
 
 /** "Black Chip Solution Company Ltd." → "Black Chip Solution" */
-function shortCompany(name: string) {
-  return name.replace(/\s*(Company|Co\.?)\s*,?\s*Ltd\.?$/i, '').trim();
-}
-
 /** "Fadlan Jehteerokee" → "Fadlan J" */
 const [firstName, lastName = ''] = resumeMeta.name.split(' ');
 const displayName = lastName ? `${firstName} ${lastName[0]}` : firstName;
