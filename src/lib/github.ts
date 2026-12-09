@@ -20,12 +20,15 @@ const GITHUB_USER = 'samurun';
 const FEATURED_TOPIC = 'portfolio';
 
 export type GithubProject = {
+  /** ISO timestamp of the last push. */
   date: string;
   slug: string;
   name: string;
   description: string;
-  cover: string;
   url: string;
+  /** Live demo URL from the repo's "Website" field, if set. */
+  homepage: string | null;
+  /** Repo topics minus FEATURED_TOPIC, or the main language as a fallback. */
   tags: string[];
 };
 
@@ -71,13 +74,14 @@ export async function getGithubProjects(): Promise<GithubProject[]> {
         slug: r.name,
         name: r.name,
         description: r.description ?? '',
-        cover: `https://opengraph.githubassets.com/1/${r.full_name}`,
-        tags: r.topics?.length
-          ? r.topics.slice(0, 5)
-          : r.language
-            ? [r.language.toLowerCase()]
-            : [],
+        // FEATURED_TOPIC only selects the repo; it isn't part of its stack.
+        tags: (() => {
+          const topics = (r.topics ?? []).filter((t) => t !== FEATURED_TOPIC);
+          if (topics.length) return topics.slice(0, 5);
+          return r.language ? [r.language.toLowerCase()] : [];
+        })(),
         url: r.html_url,
+        homepage: r.homepage?.trim() || null,
       }))
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   } catch {

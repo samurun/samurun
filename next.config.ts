@@ -9,8 +9,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Spotify album art (footer player)
       { hostname: 'i.scdn.co' },
-      // GitHub repo cards
-      { hostname: 'opengraph.githubassets.com' },
     ],
   },
   // The site is home-only now; send links to the removed pages back home
