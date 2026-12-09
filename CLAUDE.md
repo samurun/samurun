@@ -6,16 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Development
-npm run dev
+bun dev
 
 # Production build
-npm run build
+bun run build
 
 # Lint
-npm run lint
+bun run lint
 ```
 
-No test framework is configured.
+Package manager is **bun** (`bun.lock`); don't add a `package-lock.json`. No test framework is configured.
 
 ## Architecture
 
@@ -56,7 +56,7 @@ Tailwind v4 configured entirely in `src/app/globals.css` via `@theme` directive 
 
 ### shadcn/ui
 
-Configured via `components.json` (style `radix-mira`, installed with `bunx --bun shadcn@latest init --preset b1D0dv72 --template next`). Components live in `src/components/ui/` and import `cn` from shadcn's `cn` package (replacement for clsx + tailwind-merge); `@/lib/utils` re-exports it alongside app helpers (`calculateDuration`). Re-running `init` overwrites `src/lib/utils.ts` and `globals.css` — restore the helpers and re-check the token blocks afterwards. Add new components with `npx shadcn@latest add <component>`.
+Configured via `components.json` (style `radix-mira`, installed with `bunx --bun shadcn@latest init --preset b1D0dv72 --template next`). Components live in `src/components/ui/` and import `cn` from shadcn's `cn` package (replacement for clsx + tailwind-merge); `@/lib/utils` re-exports it alongside app helpers (`calculateDuration`). Re-running `init` overwrites `src/lib/utils.ts` and `globals.css` — restore the helpers and re-check the token blocks afterwards. Add new components with `bunx --bun shadcn@latest add <component>`.
 
 ### Path Aliases
 
