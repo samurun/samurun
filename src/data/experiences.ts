@@ -27,7 +27,6 @@ export const experiences = [
       'Built the tax calculation and review flows, and a task pipeline that tracks each filing from document intake to submission.',
       'Helped move the app to multiple organizations, with role-based permissions and invite-only Google SSO.',
       'Built the frontend from Figma designs and covered it with Playwright end-to-end tests.',
-      'Load-tested slip OCR and PDF generation to find concurrency limits before beta, and set up error tracking with GlitchTip.',
     ],
   },
   {
