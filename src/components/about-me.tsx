@@ -71,7 +71,7 @@ export default function AboutMe() {
   ];
 
   return (
-    <section className='container grid grid-cols-1 gap-12 py-20 md:grid-cols-2 md:items-center'>
+    <section id='about' className='container grid scroll-mt-14 grid-cols-1 gap-12 py-20 md:grid-cols-2 md:items-center'>
       <RevealOnView className='max-w-xl'>
         <p className='t-stagger-line t-stagger-line--1 text-sm text-muted-foreground'>
           About

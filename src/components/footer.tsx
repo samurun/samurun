@@ -14,7 +14,7 @@ const socialLinks = resumeMeta.links.filter(
 
 export default function Footer() {
   return (
-    <footer className='bg-secondary/20'>
+    <footer id='contact' className='scroll-mt-14 bg-secondary/20'>
       <div className='container py-20'>
         <RevealOnView>
           <p className='t-stagger-line t-stagger-line--1 text-sm text-muted-foreground'>

@@ -31,7 +31,7 @@ Package manager is **bun** (`bun.lock`); don't add a `package-lock.json`. No tes
 
 Old paths (`/projects/*`, `/labs/*`, `/music`, `/hiking`, `/activities`) permanently redirect home via `redirects()` in `next.config.ts`; anything else hits `src/app/not-found.tsx`. Social previews come from `metadataBase` + `openGraph` in the root layout and the generated `src/app/opengraph-image.tsx` (`next/og`).
 
-The header has no nav — just the logo, the now-playing equalizer (only while something is playing), and the theme toggle. "View Projects" in the Hero scrolls to `#projects`; "All Projects" links to the GitHub profile.
+The header holds the logo, a section nav (`SectionNav`: `/#about`, `/#projects`, `/#experience`, `/#contact`, md and up only) with a transitions.dev tabs-sliding pill driven by a scroll spy, the now-playing equalizer (only while something is playing), and the theme toggle. Those four ids live on AboutMe, LatestProjects, MyExperience and the footer; keep them when editing those sections. "View Projects" in the Hero scrolls to `#projects`; "All Projects" links to the GitHub profile.
 
 ### Projects
 

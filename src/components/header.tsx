@@ -3,11 +3,12 @@ import Link from 'next/link';
 
 import NowPlaying from './music/now-playing';
 import ModeToggle from './mode-toggle';
+import SectionNav from './section-nav';
 
 export default function Header() {
   return (
     <header className='sticky top-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-border/50'>
-      <div className='container h-14 flex items-center justify-between'>
+      <div className='container grid h-14 grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]'>
         <Link
           href={'/'}
           aria-label='Home'
@@ -15,7 +16,12 @@ export default function Header() {
         >
           <PercentIcon aria-hidden='true' className='size-4' />
         </Link>
-        <div className='flex items-center gap-3'>
+        {/* Wrapper owns the breakpoint: .t-tabs sets display unlayered and
+            would override a Tailwind `hidden` on the bar itself. */}
+        <div className='hidden md:block'>
+          <SectionNav />
+        </div>
+        <div className='flex items-center justify-end gap-3'>
           <NowPlaying />
           <ModeToggle />
         </div>
