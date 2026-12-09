@@ -1,5 +1,6 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
@@ -38,14 +39,40 @@ function toggleTheme(
   });
 }
 
+const subscribeNoop = () => () => {};
+
 export default function ModeToggle() {
-  const { setTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
+  // The theme is unknown during SSR; until hydration the .dark fallback in
+  // globals.css picks the icon, then data-state takes over and animates.
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+  const iconState = hydrated
+    ? resolvedTheme === 'dark'
+      ? 'b'
+      : 'a'
+    : undefined;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant='outline' size='icon'>
-          <Sun className='h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0' />
-          <Moon className='absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100' />
+          {/* transitions.dev icon swap: a = sun (light), b = moon (dark) */}
+          <span
+            aria-hidden='true'
+            className='t-icon-swap'
+            data-state={iconState}
+          >
+            <span className='t-icon grid place-items-center' data-icon='a'>
+              <Sun className='h-[1.2rem] w-[1.2rem]' />
+            </span>
+            <span className='t-icon grid place-items-center' data-icon='b'>
+              <Moon className='h-[1.2rem] w-[1.2rem]' />
+            </span>
+          </span>
           <span className='sr-only'>Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>

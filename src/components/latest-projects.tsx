@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { buttonVariants } from './ui/button';
+import { LearnChevron } from './learn-chevron';
 import ProjectCard from './project-card';
 
 import { siteConfig } from '@/config/siteConfig';
@@ -23,10 +24,10 @@ export default async function LatestProjects() {
             rel='noopener noreferrer'
             className={cn(
               buttonVariants({ variant: 'link' }),
-              'text-sm text-muted-foreground',
+              't-learn gap-1 text-sm text-muted-foreground',
             )}
           >
-            All Projects &rarr;
+            All Projects <LearnChevron />
           </Link>
         </div>
         {latest.length > 0 ? (

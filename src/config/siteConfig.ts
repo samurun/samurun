@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'samurun',
   url: 'https://samurun.dev',
   description:
-    'samurun is a portfolio built with Next.js, Tailwind CSS and shadcn/ui.',
+    'Fadlan Jehteerokee (samurun) — full-stack developer in Bangkok shipping production React and Next.js apps.',
   links: {
     github: 'https://github.com/samurun',
   },
