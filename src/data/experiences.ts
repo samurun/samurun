@@ -2,7 +2,7 @@ import type { Experience } from '@/lib/experience';
 
 export const experiences = [
   {
-    logo: '/placeholder.jpg',
+    logo: null,
     company: 'Black Chip Solution Co., Ltd.',
     position: 'Full Stack Developer',
     type: 'Contract',

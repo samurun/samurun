@@ -1,5 +1,6 @@
 export type Experience = {
-  logo: string;
+  /** Path under `public/`; `null` shows a monogram instead. */
+  logo: string | null;
   company: string;
   position: string;
   type: string;
