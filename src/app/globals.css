@@ -573,7 +573,7 @@
   --think-hold: 3500ms;
   --think-swap: 150ms;
   --think-gap: 50ms;
-  --think-distance: 8px;
+  --think-distance: 4px; /* polish: in-place text swap → --distance-micro */
   --think-blur: 2px;
   --think-shimmer: 2000ms;
   /* Theme tokens instead of the light-only hex defaults. */
@@ -762,7 +762,7 @@
    on the skeleton itself, so the skeleton's opacity / filter
    stay free for the cross-fade transition above. */
 .t-skel-skeleton.is-pulsing > * {
-  animation: t-skel-pulse var(--pulse-dur) ease-in-out var(--pulse-count);
+  animation: t-skel-pulse var(--pulse-dur) linear var(--pulse-count); /* polish: skeleton pulse → --ease-linear */
 }
 @keyframes t-skel-pulse {
   0%, 100% { opacity: 1; }
@@ -797,7 +797,7 @@
 :root {
   --learn-shift: 2px;
   --learn-spread: 8deg;
-  --learn-in: 350ms;
+  --learn-in: 250ms; /* polish: hover-in ≤ --duration-fast; out stays 350ms */
   --learn-out: 350ms;
   --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
