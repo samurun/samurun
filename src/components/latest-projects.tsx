@@ -37,11 +37,18 @@ export default async function LatestProjects() {
           </Link>
         </div>
         {latest.length > 0 ? (
-          <div className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
-            {latest.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+          <RevealOnView className='grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
+            {latest.map((project, i) => (
+              // Wrapper carries the stagger class: .t-stagger-line sets
+              // display/transition and would override the card's utilities.
+              <div
+                key={project.slug}
+                className={`t-stagger-line t-stagger-line--${i + 1}`}
+              >
+                <ProjectCard project={project} />
+              </div>
             ))}
-          </div>
+          </RevealOnView>
         ) : (
           <p className='rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground'>
             Projects couldn&apos;t be loaded right now.{' '}
