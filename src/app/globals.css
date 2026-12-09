@@ -251,7 +251,6 @@
 */
 
 @theme inline {
-  --animate-skeleton: skeleton 2s -1s infinite linear;
   --color-warning-foreground: var(--warning-foreground);
   --color-warning: var(--warning);
   --color-success-foreground: var(--success-foreground);
@@ -278,11 +277,6 @@
   --color-background: var(--background);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
-  @keyframes skeleton {
-    to {
-      background-position: -200% 0;
-    }
-  }
   @keyframes music-bar-1 {
     0%,
     100% {
