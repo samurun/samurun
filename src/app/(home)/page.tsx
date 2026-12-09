@@ -5,6 +5,7 @@ import AboutMe from '@/components/about-me';
 import Hero from '@/components/hero';
 import LatestProjects from '@/components/latest-projects';
 import MyExperience from '@/components/my-experience';
+import OffTheClock from '@/components/off-the-clock';
 import { siteConfig } from '@/config/siteConfig';
 import { resumeMeta } from '@/data/resume-meta';
 
@@ -48,6 +49,7 @@ export default function Home() {
       <AboutMe />
       <LatestProjects />
       <MyExperience />
+      <OffTheClock />
     </React.Fragment>
   );
 }

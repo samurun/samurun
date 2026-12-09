@@ -1,0 +1,182 @@
+[
+  {
+    "start": "2023-12-23",
+    "end": "2023-12-25",
+    "name": "อุทยานแห่งชาติภูกระดึง",
+    "distanceKm": 18.9,
+    "elevationGainM": 1105,
+    "highestPointM": 1288,
+    "movingTimeMin": 457
+  },
+  {
+    "start": "2024-09-07",
+    "end": "2024-09-08",
+    "name": "เขาหลวง สุโขทัย",
+    "distanceKm": 10,
+    "elevationGainM": 1106,
+    "highestPointM": 1239,
+    "movingTimeMin": 304
+  },
+  {
+    "start": "2024-10-12",
+    "end": "2024-10-13",
+    "name": "เปรโต๊ะลอซู",
+    "distanceKm": 7.8,
+    "elevationGainM": 1192,
+    "highestPointM": 1648,
+    "movingTimeMin": 207
+  },
+  {
+    "start": "2024-12-28",
+    "end": "2024-12-28",
+    "name": "อุทยานแห่งชาติภูกระดึง",
+    "distanceKm": 6.1,
+    "elevationGainM": 1007,
+    "highestPointM": 1291,
+    "movingTimeMin": 166
+  },
+  {
+    "start": "2025-01-25",
+    "end": "2025-01-26",
+    "name": "ดอยพุ่ยโค",
+    "distanceKm": 1.7,
+    "elevationGainM": 196,
+    "highestPointM": 1395,
+    "movingTimeMin": 42
+  },
+  {
+    "start": "2025-02-01",
+    "end": "2025-02-02",
+    "name": "เขาสันหนอกวัว",
+    "distanceKm": 14.1,
+    "elevationGainM": 1094,
+    "highestPointM": 1561,
+    "movingTimeMin": 301
+  },
+  {
+    "start": "2025-02-22",
+    "end": "2025-02-23",
+    "name": "มุลาอิ",
+    "distanceKm": 5.4,
+    "elevationGainM": 697,
+    "highestPointM": 1157,
+    "movingTimeMin": 145
+  },
+  {
+    "start": "2025-04-12",
+    "end": "2025-04-14",
+    "name": "เขาเจ็ดยอด",
+    "distanceKm": 23.3,
+    "elevationGainM": 1326,
+    "highestPointM": 1114,
+    "movingTimeMin": 614
+  },
+  {
+    "start": "2025-05-17",
+    "end": "2025-05-17",
+    "name": "เขาเหมน",
+    "distanceKm": 3.2,
+    "elevationGainM": 766,
+    "highestPointM": 1255,
+    "movingTimeMin": 99
+  },
+  {
+    "start": "2025-06-28",
+    "end": "2025-06-29",
+    "name": "ดอยหลวงตาก",
+    "distanceKm": 19.2,
+    "elevationGainM": 1045,
+    "highestPointM": 1093,
+    "movingTimeMin": 401
+  },
+  {
+    "start": "2025-07-26",
+    "end": "2025-07-27",
+    "name": "โบลาเวน ลาวใต้",
+    "distanceKm": 6.8,
+    "elevationGainM": 292,
+    "highestPointM": 1297,
+    "movingTimeMin": 180
+  },
+  {
+    "start": "2025-08-09",
+    "end": "2025-08-11",
+    "name": "เปรโต๊ะลอซู",
+    "distanceKm": 13.7,
+    "elevationGainM": 1329,
+    "highestPointM": 1647,
+    "movingTimeMin": 308
+  },
+  {
+    "start": "2025-10-11",
+    "end": "2025-10-13",
+    "name": "คลุยหลวง จอวาเล ทูเล",
+    "distanceKm": 17.6,
+    "elevationGainM": 1043,
+    "highestPointM": 1454,
+    "movingTimeMin": 430
+  },
+  {
+    "start": "2025-10-25",
+    "end": "2025-10-26",
+    "name": "เขาสันหนอกวัว",
+    "distanceKm": 15.1,
+    "elevationGainM": 1114,
+    "highestPointM": 1561,
+    "movingTimeMin": 327
+  },
+  {
+    "start": "2025-11-01",
+    "end": "2025-11-02",
+    "name": "เขาช้างเผือก",
+    "distanceKm": 11.9,
+    "elevationGainM": 682,
+    "highestPointM": 1119,
+    "movingTimeMin": 221
+  },
+  {
+    "start": "2025-11-22",
+    "end": "2025-11-23",
+    "name": "อุทยานแห่งชาติดอยผ้าห่มปก",
+    "distanceKm": 13.1,
+    "elevationGainM": 860,
+    "highestPointM": 2285,
+    "movingTimeMin": 239
+  },
+  {
+    "start": "2025-12-19",
+    "end": "2025-12-20",
+    "name": "ดอยม่อนจอง",
+    "distanceKm": 8.8,
+    "elevationGainM": 580,
+    "highestPointM": 1897,
+    "movingTimeMin": 168
+  },
+  {
+    "start": "2025-12-23",
+    "end": "2025-12-24",
+    "name": "เขาช้างเผือก",
+    "distanceKm": 13,
+    "elevationGainM": 697,
+    "highestPointM": 1120,
+    "movingTimeMin": 208
+  },
+  {
+    "start": "2026-01-05",
+    "end": "2026-01-06",
+    "name": "ดอยหลวงเชียงดาว",
+    "distanceKm": 18,
+    "elevationGainM": 921,
+    "highestPointM": 2045,
+    "movingTimeMin": 334
+  },
+  {
+    "start": "2026-07-22",
+    "end": "2026-07-22",
+    "name": "ผาอโศก",
+    "distanceKm": 2.9,
+    "elevationGainM": 438,
+    "highestPointM": 565,
+    "movingTimeMin": 79
+  }
+]
