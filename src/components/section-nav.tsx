@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 const sections = [
@@ -12,8 +13,11 @@ const sections = [
 
 type SectionId = (typeof sections)[number]['id'];
 
-/** The section crossing a line 40% down the viewport; the last one at the bottom. */
-function currentSection(): SectionId | null {
+/**
+ * The section crossing a line 40% down the viewport; the last one at the
+ * bottom. Off the home page, `fallback` (the page's own section) is active.
+ */
+function currentSection(fallback: SectionId | null): SectionId | null {
   const atBottom =
     window.innerHeight + window.scrollY >=
     document.documentElement.scrollHeight - 2;
@@ -24,7 +28,7 @@ function currentSection(): SectionId | null {
     const rect = document.getElementById(id)?.getBoundingClientRect();
     if (rect && rect.top <= line && rect.bottom > line) return id;
   }
-  return null;
+  return fallback;
 }
 
 /**
@@ -34,6 +38,9 @@ function currentSection(): SectionId | null {
  */
 export default function SectionNav() {
   const [active, setActive] = useState<SectionId | null>(null);
+  // /hiking is the full version of the Hiking section.
+  const pageSection: SectionId | null =
+    usePathname() === '/hiking' ? 'hiking' : null;
   const barRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const shownRef = useRef(false);
@@ -43,7 +50,7 @@ export default function SectionNav() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setActive(currentSection());
+      setActive(currentSection(pageSection));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -56,7 +63,7 @@ export default function SectionNav() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pageSection]);
 
   // Pill position: the reference's moveTo, written imperatively.
   useEffect(() => {

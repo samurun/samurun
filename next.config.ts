@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
       { hostname: 'i.scdn.co' },
     ],
   },
-  // The site is home-only now; send links to the removed pages back home
+  // Removed pages go back home (/hiking is a live page again)
   async redirects() {
     return [
       { source: '/projects/:path*', destination: '/#projects', permanent: true },
-      ...['labs', 'music', 'hiking', 'activities'].map((page) => ({
+      ...['labs', 'music', 'activities'].map((page) => ({
         source: `/${page}/:path*`,
         destination: '/',
         permanent: true,
