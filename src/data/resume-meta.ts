@@ -1,3 +1,9 @@
+import { experiences } from '@/data/experiences';
+import { yearsOfExperience } from '@/lib/experience';
+
+/** Years actually worked, shared by the hero and the resume PDF. */
+export const experienceYears = yearsOfExperience(experiences);
+
 export const resumeMeta = {
   name: 'Fadlan Jehteerokee',
   title: 'Full Stack Web Developer',
@@ -10,7 +16,7 @@ export const resumeMeta = {
     { label: 'LinkedIn', url: 'https://linkedin.com/in/fadlan-jehteerokee' },
   ],
   summary:
-    'Full Stack Developer with 4+ years delivering production React/Next.js applications for government, gaming, and environmental clients. Specializes in frontend architecture — design systems, schema-driven forms, and data visualization platforms — with hands-on full-stack delivery using Node.js and PostgreSQL. Proven ability to ship scalable, maintainable UIs in TypeScript with modern tooling. Seeking a mid-to-senior frontend or full-stack role where I can own architecture and drive technical decisions.',
+    `Full Stack Developer with ${experienceYears}+ years delivering production React/Next.js applications for government, gaming, and environmental clients. Specializes in frontend architecture — design systems, schema-driven forms, and data visualization platforms — with hands-on full-stack delivery using Node.js and PostgreSQL. Proven ability to ship scalable, maintainable UIs in TypeScript with modern tooling. Seeking a mid-to-senior frontend or full-stack role where I can own architecture and drive technical decisions.`,
   skills: [
     {
       label: 'Frontend',
