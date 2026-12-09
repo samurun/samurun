@@ -13,11 +13,25 @@ const monthFormat = new Intl.DateTimeFormat('en', {
   timeZone: 'UTC',
 });
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Calendar days on the trail, counting both the first and last day. */
+const tripDays = (t: { start: string; end: string }) =>
+  (Date.parse(t.end) - Date.parse(t.start)) / DAY_MS + 1;
+
+/** 301 → "5h 1m", 42 → "42m" */
+function duration(minutes: number) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h ? `${h}h${m ? ` ${m}m` : ''}` : `${m}m`;
+}
+
 type Mountain = {
   name: string;
   named: boolean;
   years: number[];
   trips: number;
+  days: number;
+  movingTimeMin: number;
   highestPointM: number;
   latest: string;
 };
@@ -32,11 +46,15 @@ const mountains = [
         named: t.name !== null,
         years: [],
         trips: 0,
+        days: 0,
+        movingTimeMin: 0,
         highestPointM: 0,
         latest: '',
       };
       m.years.push(Number(t.start.slice(0, 4)));
       m.trips += 1;
+      m.days += tripDays(t);
+      m.movingTimeMin += t.movingTimeMin;
       m.highestPointM = Math.max(m.highestPointM, t.highestPointM);
       if (t.start > m.latest) m.latest = t.start;
       return byName.set(key, m);
@@ -54,6 +72,14 @@ function yearRange(years: number[]) {
 const nf = new Intl.NumberFormat('en');
 const stats = [
   { value: nf.format(trips.length), label: 'trips' },
+  {
+    value: nf.format(trips.reduce((n, t) => n + tripDays(t), 0)),
+    label: 'days on the trail',
+  },
+  {
+    value: `${nf.format(Math.round(trips.reduce((n, t) => n + t.movingTimeMin, 0) / 60))} h`,
+    label: 'walking',
+  },
   {
     value: `${nf.format(Math.round(trips.reduce((n, t) => n + t.distanceKm, 0)))} km`,
     label: 'on foot',
@@ -99,7 +125,7 @@ export default function OffTheClock() {
           </div>
         </RevealOnView>
 
-        <ul className='mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3'>
+        <ul className='mt-10 grid grid-cols-1 gap-x-10 md:grid-cols-2'>
           {mountains.map((m) => (
             <li
               key={`${m.name}-${m.latest}`}
@@ -117,8 +143,19 @@ export default function OffTheClock() {
                 >
                   {m.name}
                 </p>
-                <p className='text-xs text-muted-foreground'>
-                  {yearRange(m.years)} · highest {nf.format(m.highestPointM)} m
+                {/* Each fact stays on one line; wraps only between them. */}
+                <p className='flex flex-wrap gap-x-1.5 text-xs text-muted-foreground'>
+                  {[
+                    yearRange(m.years),
+                    `${m.days} ${m.days === 1 ? 'day' : 'days'}`,
+                    `${duration(m.movingTimeMin)} walking`,
+                    `highest ${nf.format(m.highestPointM)} m`,
+                  ].map((fact, i) => (
+                    <span key={fact} className='whitespace-nowrap'>
+                      {i > 0 && <span aria-hidden='true'>· </span>}
+                      {fact}
+                    </span>
+                  ))}
                 </p>
               </div>
               {m.trips > 1 && (
