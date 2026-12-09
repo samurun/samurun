@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import RevealOnView from './reveal-on-view';
 
 import trips from '@/data/hikes.json';
@@ -108,10 +110,19 @@ function BootPrint({ className }: { className?: string }) {
   );
 }
 
-/** Hiking intro: eyebrow, heading, blurb and the all-time totals. */
+function RevealOnLoad({ children }: { children: ReactNode }) {
+  return <div className='t-stagger is-shown'>{children}</div>;
+}
+
+/**
+ * Hiking intro: eyebrow, heading, blurb and the all-time totals. As a page
+ * heading (h1, top of /hiking) it plays the texts reveal on load like the
+ * Hero (.is-shown + @starting-style); as a section it reveals on scroll.
+ */
 export function HikeIntro({ as: Heading = 'h2' }: { as?: 'h1' | 'h2' }) {
+  const Reveal = Heading === 'h1' ? RevealOnLoad : RevealOnView;
   return (
-    <RevealOnView>
+    <Reveal>
       <p className='t-stagger-line t-stagger-line--1 text-sm text-muted-foreground'>
         Off the clock
       </p>
@@ -136,7 +147,7 @@ export function HikeIntro({ as: Heading = 'h2' }: { as?: 'h1' | 'h2' }) {
           ))}
         </dl>
       </div>
-    </RevealOnView>
+    </Reveal>
   );
 }
 
