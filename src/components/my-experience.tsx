@@ -87,16 +87,6 @@ function ExperienceItem({ item }: { item: ExperienceType }) {
             </li>
           ))}
         </ul>
-        <ul className='mt-4 flex flex-wrap gap-1.5'>
-          {item.skills.map((skill) => (
-            <li
-              key={skill}
-              className='rounded-md bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground'
-            >
-              {skill}
-            </li>
-          ))}
-        </ul>
       </div>
     </li>
   );
