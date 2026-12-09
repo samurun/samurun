@@ -8,7 +8,8 @@
  *
  * Hike activities on consecutive days (Bangkok time) become one trip. Trip
  * names come from src/data/hike-names.json, keyed by the trip's start date;
- * the script lists any trip without a name so it can be added there.
+ * the script lists any trip without a name so it can be added there (the
+ * page shows unnamed trips with a placeholder title).
  * Only totals are written: no routes, coordinates, notes or activity ids.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
