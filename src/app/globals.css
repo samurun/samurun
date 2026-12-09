@@ -549,6 +549,15 @@
 .t-stagger-line--3 { transition-delay: calc(var(--stagger-stagger) * 2); }
 .t-stagger-line--4 { transition-delay: calc(var(--stagger-stagger) * 3); }
 .t-stagger-line--5 { transition-delay: calc(var(--stagger-stagger) * 4); }
+.t-stagger-line--6 { transition-delay: calc(var(--stagger-stagger) * 5); }
+/* Scroll-triggered blocks (RevealOnView): visible until JS arms them, so
+   the copy never depends on JS to appear. */
+.t-stagger--on-view:not(.is-armed) .t-stagger-line {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
 @starting-style {
   .t-stagger.is-shown .t-stagger-line {
     opacity: 0;
