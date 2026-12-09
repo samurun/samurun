@@ -68,6 +68,31 @@ const stats = [
   },
 ];
 
+/** Hiking boot sole print: forefoot with chevron lugs, heel with bars. */
+function BootPrint({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox='0 0 14 24'
+      fill='none'
+      stroke='currentColor'
+      strokeLinecap='round'
+      strokeLinejoin='round'
+      className={className}
+    >
+      {/* Outline: forefoot, narrow arch, heel */}
+      <path
+        strokeWidth='1.2'
+        d='M7 .8c3.3 0 5.6 2.6 5.6 6.4 0 2.6-1 4.3-2 5.6-.6.8-.8 1.6-.6 2.4.6 1.2.9 2.3.9 3.6 0 2.6-1.7 4.4-3.9 4.4s-3.9-1.8-3.9-4.4c0-1.3.3-2.4.9-3.6.2-.8 0-1.6-.6-2.4-1-1.3-2-3-2-5.6C1.4 3.4 3.7.8 7 .8Z'
+      />
+      {/* Lugs */}
+      <path
+        strokeWidth='1.4'
+        d='M4.2 4.4 7 5.8l2.8-1.4M3.6 7.4 7 9.1l3.4-1.7M4.4 10.4 7 11.7l2.6-1.3M5 17.6h4M4.9 20.2h4.2'
+      />
+    </svg>
+  );
+}
+
 export default function OffTheClock() {
   return (
     <section id='hiking' className='scroll-mt-14 border-b border-border/50'>
@@ -138,10 +163,13 @@ export default function OffTheClock() {
                     ];
                     return (
                       <li key={t.start} className='relative py-3'>
+                        {/* bg-background masks the trail behind the boot. */}
                         <span
                           aria-hidden='true'
-                          className='absolute top-[1.15rem] -left-[29px] size-2.5 rounded-full bg-foreground ring-4 ring-background'
-                        />
+                          className='absolute top-2 -left-[33px] bg-background px-0.5 py-1'
+                        >
+                          <BootPrint className='block h-6 w-3.5 text-foreground' />
+                        </span>
                         <p
                           className={
                             t.name
