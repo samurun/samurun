@@ -2,11 +2,28 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { HikeIntro, HikeTimeline, STRAVA_NOTE } from '@/components/hikes';
+import { siteConfig } from '@/config/siteConfig';
 
+const description =
+  'Every hiking trip I have logged: dates, days on the trail, distance and the highest point.';
+
+// openGraph/twitter replace the root layout's objects, so restate them.
+// The image comes from ./opengraph-image.tsx.
 export const metadata: Metadata = {
   title: 'Hiking',
-  description:
-    'Every hiking trip I have logged: dates, days on the trail, distance and the highest point.',
+  description,
+  openGraph: {
+    type: 'website',
+    url: '/hiking',
+    siteName: siteConfig.name,
+    title: `Hiking | ${siteConfig.name}`,
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `Hiking | ${siteConfig.name}`,
+    description,
+  },
 };
 
 export default function HikingPage() {

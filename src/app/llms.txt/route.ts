@@ -1,6 +1,7 @@
 import { siteConfig } from '@/config/siteConfig';
 import { experiences } from '@/data/experiences';
 import { resumeMeta } from '@/data/resume-meta';
+import { hikeTotals, nf } from '@/lib/hikes';
 
 // Plain-text profile for LLMs and agents (https://llmstxt.org), built from
 // the same data files as the page and the resume PDF so all three agree.
@@ -40,6 +41,10 @@ ${skills}
 ## Education
 
 - ${resumeMeta.education.degree}, ${resumeMeta.education.school} (${resumeMeta.education.period})
+
+## Outside work
+
+Hiking, mostly multi-day trips across Thailand's national parks and mountains: ${nf.format(hikeTotals.trips)} trips, ${nf.format(hikeTotals.days)} days on the trail, ${nf.format(hikeTotals.km)} km and ${nf.format(hikeTotals.climbedM)} m climbed, highest point ${nf.format(hikeTotals.highestM)} m. Full log: ${siteConfig.url}/hiking
 
 ## Links
 

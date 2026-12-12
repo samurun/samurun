@@ -32,8 +32,8 @@ export default function NotFound() {
                 Page not found
               </h1>
               <p className='t-stagger-line t-stagger-line--3 mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground'>
-                This page doesn&apos;t exist, or it moved when the site became a
-                single page.
+                This page doesn&apos;t exist, or it was removed when the site
+                was trimmed down.
               </p>
             </div>
 
